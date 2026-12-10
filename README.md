@@ -113,7 +113,5 @@ PlaceMe/
 └── assets/           brand logos used by the doc builders
 ```
 
-Architecture, auth flow and non-obvious conventions are documented in `CLAUDE.md`.
-
 ---
 
