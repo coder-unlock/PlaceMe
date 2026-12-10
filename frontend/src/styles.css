@@ -1,0 +1,282 @@
+/* =========================================================
+   PlaceMe · Campus 2 Corporate · styles.css
+
+   Vanilla CSS. No framework. ~200 lines.
+
+   Read top-to-bottom. Each section is self-contained:
+     1. Design tokens (colours, spacing, radius, shadows, type)
+     2. Reset + base
+     3. Typography + links
+     4. Layout (container)
+     5. Navigation
+     6. Card
+     7. Badge
+     8. Button
+     9. Form input
+    10. Utilities
+    11. Responsive
+
+   Teaching notes:
+     - Tokens drive the look. Change --accent and the whole app re-skins.
+     - Hover + focus states are not decoration; they are accessibility.
+     - One breakpoint at 640px is enough for a training app.
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* brand */
+  --navy:        #0a2540;
+  --navy-700:    #122e4d;
+  --navy-500:    #1e4068;
+  --accent:      #ff6a3d;
+  --accent-700:  #e65a2e;
+  --accent-50:   #fff1ec;
+
+  /* neutrals */
+  --ink:         #0f172a;
+  --ink-muted:   #64748b;
+  --surface:     #ffffff;
+  --bg:          #f4f6fb;
+  --border:      #e2e8f0;
+  --border-hov:  #cbd5e1;
+
+  /* spacing scale */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-8: 48px;
+
+  /* corner radius */
+  --r-sm:   8px;
+  --r-md:  12px;
+  --r-lg:  16px;
+  --r-pill: 999px;
+
+  /* shadow stack */
+  --shadow-sm: 0 1px 2px rgba(10, 37, 64, .06);
+  --shadow-md: 0 8px 24px -8px rgba(10, 37, 64, .15);
+  --shadow-lg: 0 20px 40px -12px rgba(10, 37, 64, .25);
+
+  /* font stack — native on every OS, zero download */
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- 2. Reset + base ---------- */
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 480px at 92% -10%, rgba(255,106,61,.10), transparent 60%),
+    radial-gradient( 900px 420px at -8%  8%, rgba(10,37,64,.07),    transparent 60%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+/* ---------- 3. Typography + links ---------- */
+h1, h2, h3 {
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  margin-top: 0;
+  line-height: 1.25;
+}
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.5rem; margin-bottom: var(--s-4); }
+h3 { font-size: 1.1rem;  margin-bottom: var(--s-2); }
+
+a {
+  color: var(--navy);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+a:hover { color: var(--accent); }
+
+/* ---------- 4. Layout ---------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-4) var(--s-8);
+}
+
+/* ---------- 5. Navigation ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-3) var(--s-5);
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-700) 100%);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: saturate(140%);
+}
+.nav .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+}
+.nav .brand img { height: 34px; }
+.nav a {
+  color: #d9e3ef;
+  margin-left: var(--s-4);
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  transition: background .15s, color .15s;
+}
+.nav a:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+
+/* nav buttons are quieter than page buttons */
+.nav button {
+  background: rgba(255,255,255,.10);
+  color: #fff;
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  border-radius: var(--r-sm);
+  box-shadow: none;
+  font-weight: 500;
+}
+.nav button:hover {
+  background: rgba(255,255,255,.20);
+  transform: none;
+  filter: none;
+}
+
+/* ---------- 6. Card ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  margin-bottom: var(--s-4);
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hov);
+}
+
+/* ---------- 7. Badge (skill pill) ---------- */
+.badge {
+  display: inline-block;
+  background: var(--accent-50);
+  color: var(--accent-700);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 2px 6px 2px 0;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 8. Button ---------- */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-700) 100%);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 10px -4px rgba(255,106,61,.5);
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+button:hover, .btn:hover {
+  color: #fff;   /* lock: generic a:hover would flip it to accent and vanish on orange */
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 10px 24px -8px rgba(255,106,61,.6);
+  filter: brightness(1.04);
+}
+button:active, .btn:active { transform: translateY(0); }
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+/* focus ring — accessibility, not decoration */
+button:focus-visible, .btn:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(255,106,61,.35);
+  outline-offset: 2px;
+}
+
+/* ---------- 9. Form input ---------- */
+input, select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink);
+  margin-bottom: var(--s-3);
+  transition: border-color .15s, box-shadow .15s;
+}
+input::placeholder { color: #94a3b8; }
+input:focus, select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255,106,61,.15);
+}
+
+/* native <select> has an ugly OS caret — replace with a branded chevron */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230a2540' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 8 10 12 14 8'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+.form {
+  max-width: 420px;
+  margin: var(--s-8) auto;
+}
+
+/* ---------- 10. Utilities ---------- */
+.muted {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+/* ---------- 11. Responsive (one breakpoint is enough) ---------- */
+@media (max-width: 640px) {
+  .nav         { padding: var(--s-3) var(--s-4); flex-wrap: wrap; row-gap: var(--s-2); }
+  .nav a       { margin-left: var(--s-2); }
+  .container   { padding: var(--s-4); }
+  .card        { padding: var(--s-4); }
+  h1           { font-size: 1.7rem; }
+}
