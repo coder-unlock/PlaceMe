@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { auth } from '../services/api';
+import { auth, notifyAuthChanged } from '../services/api';
 
 export default function Login() {
   const [email, setEmail] = useState('priya@c2c.io');
@@ -16,6 +16,7 @@ export default function Login() {
       localStorage.setItem('token', r.token);
       localStorage.setItem('fullName', r.fullName);
       localStorage.setItem('role', r.role);
+      notifyAuthChanged();
       nav('/jobs');
     } catch (e) {
       setErr(e.response?.data?.error || 'Login failed');

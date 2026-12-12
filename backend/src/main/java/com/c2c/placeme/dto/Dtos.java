@@ -2,6 +2,7 @@ package com.c2c.placeme.dto;
 
 import com.c2c.placeme.model.Application;
 import com.c2c.placeme.model.Job;
+import com.c2c.placeme.model.Notification;
 import com.c2c.placeme.model.User;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -57,4 +58,29 @@ public class Dtos {
                     a.getAppliedAt());
         }
     }
+
+    public record NotificationDto(
+            Long id,
+            Long jobId,
+            String jobTitle,
+            String company,
+            String title,
+            String message,
+            boolean read,
+            Instant createdAt) {
+        public static NotificationDto from(Notification n) {
+            Job job = n.getJob();
+            return new NotificationDto(
+                    n.getId(),
+                    job != null ? job.getId() : null,
+                    job != null ? job.getTitle() : null,
+                    job != null ? job.getCompany() : null,
+                    n.getTitle(),
+                    n.getMessage(),
+                    n.isRead(),
+                    n.getCreatedAt());
+        }
+    }
+
+    public record UnreadCountResponse(long unreadCount) {}
 }

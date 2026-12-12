@@ -10,6 +10,10 @@ api.interceptors.request.use((cfg) => {
 
 export default api;
 
+export const notifyAuthChanged = () => {
+  window.dispatchEvent(new Event('placeme-auth-changed'));
+};
+
 export const auth = {
   login: (body) => api.post('/auth/login', body).then(r => r.data),
   signup: (body) => api.post('/auth/signup', body).then(r => r.data),
@@ -25,4 +29,11 @@ export const applications = {
   apply: (jobId) => api.post('/applications', { jobId }).then(r => r.data),
   mine: () => api.get('/applications/mine').then(r => r.data),
   forJob: (jobId) => api.get(`/applications/job/${jobId}`).then(r => r.data),
+};
+
+export const notifications = {
+  list: () => api.get('/notifications').then(r => r.data),
+  unreadCount: () => api.get('/notifications/unread-count').then(r => r.data),
+  markRead: (id) => api.put(`/notifications/${id}/read`).then(r => r.data),
+  markAllRead: () => api.put('/notifications/read-all').then(r => r.data),
 };
