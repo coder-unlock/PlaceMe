@@ -33,6 +33,7 @@ Thumbs.db
 
 ### Docs (training materials, kept out of VCS) ###
 docs/
+assets/
 
 ### AI assistants ###
 CLAUDE.md

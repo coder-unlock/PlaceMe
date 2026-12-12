@@ -22,6 +22,7 @@ public class DataSeeder {
                     .passwordHash(enc.encode("pass1234")).role(User.Role.STUDENT).build());
             users.save(User.builder().fullName("Infosys HR").email("hr@infy.com")
                     .passwordHash(enc.encode("pass1234")).role(User.Role.RECRUITER).build());
+          feat/d3-mentor-role
                     users.save(User.builder()
 .fullName("Arjun Mentor")
 .email("mentor@c2c.io")
