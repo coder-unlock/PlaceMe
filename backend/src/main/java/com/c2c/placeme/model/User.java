@@ -23,5 +23,9 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
-    public enum Role { STUDENT, RECRUITER, ADMIN, MENTOR }
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "college_id")
+    private College college;
+
+    public enum Role { STUDENT, RECRUITER, ADMIN, MENTOR, COLLEGE }
 }

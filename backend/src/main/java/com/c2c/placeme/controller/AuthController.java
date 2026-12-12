@@ -16,4 +16,10 @@ public class AuthController {
 
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest r) { return auth.login(r); }
+
+    @PostMapping("/college/signup")
+    public AuthResponse collegeSignup(@Valid @RequestBody CollegeSignupRequest r) { return auth.collegeSignup(r); }
+
+    @PostMapping("/college/login")
+    public AuthResponse collegeLogin(@Valid @RequestBody LoginRequest r) { return auth.collegeLogin(r); }
 }

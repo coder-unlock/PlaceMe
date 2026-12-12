@@ -16,6 +16,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/jobs" element={<Jobs />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/college-login" element={<Login collegeMode />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/applications" element={<MyApplications />} />
         <Route path="/post-job" element={<PostJob />} />

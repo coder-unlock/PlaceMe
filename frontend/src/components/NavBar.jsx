@@ -29,6 +29,7 @@ export default function NavBar() {
         ) : (
           <>
             <Link to="/login">Login</Link>
+            <Link to="/college-login">College Login</Link>
             <Link to="/signup">Sign up</Link>
           </>
         )}
