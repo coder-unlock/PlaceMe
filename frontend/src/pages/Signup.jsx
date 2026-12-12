@@ -34,6 +34,7 @@ export default function Signup() {
       <select value={form.role} onChange={change('role')}>
         <option value="STUDENT">Student</option>
         <option value="RECRUITER">Recruiter</option>
+        <option value="MENTOR">Mentor</option>
       </select>
       {err && <p style={{ color: 'crimson' }}>{err}</p>}
       <button type="submit">Create account</button>

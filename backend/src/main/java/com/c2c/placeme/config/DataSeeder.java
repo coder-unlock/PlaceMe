@@ -22,6 +22,12 @@ public class DataSeeder {
                     .passwordHash(enc.encode("pass1234")).role(User.Role.STUDENT).build());
             users.save(User.builder().fullName("Infosys HR").email("hr@infy.com")
                     .passwordHash(enc.encode("pass1234")).role(User.Role.RECRUITER).build());
+                    users.save(User.builder()
+.fullName("Arjun Mentor")
+.email("mentor@c2c.io")
+.passwordHash(enc.encode("pass1234"))
+.role(User.Role.MENTOR)
+.build());
 
             jobs.save(Job.builder().title("SDE-1 Backend").company("Infosys")
                     .description("Spring Boot microservices")

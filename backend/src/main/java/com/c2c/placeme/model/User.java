@@ -23,5 +23,5 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
-    public enum Role { STUDENT, RECRUITER, ADMIN }
+    public enum Role { STUDENT, RECRUITER, ADMIN, MENTOR }
 }
