@@ -14,17 +14,32 @@ public class ApplicationService {
 
     private final ApplicationRepository apps;
     private final JobRepository jobs;
+    private final EligibilityChecker  eligibilityChecker;
+    private final Notifier notifier;
 
-    public ApplicationService(ApplicationRepository apps, JobRepository jobs) {
-        this.apps = apps; this.jobs = jobs;
+    public ApplicationService(ApplicationRepository apps,
+                              JobRepository jobs,
+                              EligibilityChecker  eligibilityChecker,
+                              Notifier notifier) {
+        this.apps = apps;
+        this.jobs = jobs;
+        this.eligibilityChecker = eligibilityChecker;
+        this.notifier = notifier;
     }
 
     public Application apply(User student, Long jobId) {
         if (apps.existsByStudentIdAndJobId(student.getId(), jobId))
             throw new IllegalArgumentException("Already applied");
-        Job job = jobs.findById(jobId).orElseThrow(() -> new IllegalArgumentException("Job not found"));
-        Application a = Application.builder().student(student).job(job).build();
-        return apps.save(a);
+        Job job = jobs.findById(jobId)
+                .orElseThrow(() -> new IllegalArgumentException("Job not found"));
+        if(!eligibilityChecker.canApply(student, job)) {
+            throw new IllegalArgumentException("Eligibility checker not allowed");
+        }
+        Application savedApps = apps.save(Application.builder().student(student).job(job).build());
+
+        notifier.send(student.getEmail(), "Applied to +" + jobId, "We have received your application");
+
+        return savedApps;
     }
 
     public List<Application> mine(User student) { return apps.findByStudentId(student.getId()); }
