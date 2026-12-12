@@ -109,8 +109,7 @@ PlaceMe/
 │   ├── src/services/ auth · jobs · applications (axios singleton w/ JWT interceptor)
 │   └── nginx.conf    serves build + proxies /api/* to backend:8080
 ├── docker-compose.yml   MySQL 8 + backend + frontend (health-gated startup)
-├── docs/             training materials (.md hand-written, .docx/.pptx generated — see CLAUDE.md)
-└── assets/           brand logos used by the doc builders
+
 ```
 
 ---
