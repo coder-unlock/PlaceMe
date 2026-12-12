@@ -2,6 +2,7 @@ package com.c2c.placeme.dto;
 
 import com.c2c.placeme.model.Application;
 import com.c2c.placeme.model.Job;
+import com.c2c.placeme.model.Notification;
 import com.c2c.placeme.model.User;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -55,6 +56,22 @@ public class Dtos {
                     JobSummary.from(a.getJob()),
                     a.getStatus(),
                     a.getAppliedAt());
+        }
+    }
+
+    public record NotificationDto(
+            Long id,
+            String message,
+            String link,
+            boolean read,
+            Instant createdAt) {
+        public static NotificationDto from(Notification n) {
+            return new NotificationDto(
+                    n.getId(),
+                    n.getMessage(),
+                    n.getLink(),
+                    n.isRead(),
+                    n.getCreatedAt());
         }
     }
 }
