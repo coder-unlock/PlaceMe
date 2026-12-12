@@ -6,7 +6,7 @@ services:
       MYSQL_DATABASE: placeme
       MYSQL_USER: placeme
       MYSQL_PASSWORD: placeme
-    ports: ["3306:3306"]
+    ports: ["3307:3306"]
     volumes: [mysql_data:/var/lib/mysql]
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
