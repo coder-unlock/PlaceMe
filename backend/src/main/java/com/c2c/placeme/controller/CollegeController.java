@@ -26,10 +26,12 @@ public class CollegeController {
     @GetMapping("/overview")
     @Transactional(readOnly = true)
     public CollegeOverviewDto overview(@AuthenticationPrincipal College college) {
-        Map<Long, List<String>> offeredByStudent = apps.findByStatus(Application.Status.OFFERED).stream()
-                .collect(Collectors.groupingBy(a -> a.getStudent().getId(),
-                        Collectors.mapping(a -> a.getJob().getCompany(), Collectors.collectingAndThen(
-                                Collectors.toList(), list -> list.stream().distinct().toList()))));
+        Map<Long, List<String>> offeredByStudent = new HashMap<>();
+        for (Application a : apps.findByStatus(Application.Status.OFFERED)) {
+            List<String> list = offeredByStudent.computeIfAbsent(a.getStudent().getId(), k -> new ArrayList<>());
+            String company = a.getJob().getCompany();
+            if (!list.contains(company)) list.add(company);
+        }
 
         List<StudentPlacementDto> students = users.findByRole(User.Role.STUDENT).stream()
                 .filter(s -> s.getCollege() == null || s.getCollege().getId().equals(college.getId()))
