@@ -30,7 +30,7 @@ export default function Login({ collegeMode = false }) {
       localStorage.setItem('token', r.token);
       localStorage.setItem('fullName', r.fullName);
       localStorage.setItem('role', r.role);
-      nav('/jobs');
+      nav('/dashboard');
     } catch (e) {
       setErr(e.response?.data?.error || 'Login failed');
     }

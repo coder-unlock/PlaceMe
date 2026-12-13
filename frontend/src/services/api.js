@@ -20,6 +20,10 @@ export const college = {
   overview: () => api.get('/college/overview').then(r => r.data),
 };
 
+export const dashboard = {
+  me: () => api.get('/dashboard').then(r => r.data),
+};
+
 export const jobs = {
   list: () => api.get('/jobs').then(r => r.data),
   get: (id) => api.get(`/jobs/${id}`).then(r => r.data),

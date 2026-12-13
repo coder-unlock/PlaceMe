@@ -7,6 +7,7 @@ import Signup from './pages/Signup.jsx';
 import MyApplications from './pages/MyApplications.jsx';
 import PostJob from './pages/PostJob.jsx';
 import Applicants from './pages/Applicants.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/applications" element={<MyApplications />} />
         <Route path="/post-job" element={<PostJob />} />
         <Route path="/jobs/:jobId/applicants" element={<Applicants />} />
+        <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </>
   );

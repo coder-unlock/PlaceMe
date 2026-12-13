@@ -69,4 +69,6 @@ public class Dtos {
     public record CompanySummary(String company, long openRoles, Integer maxCtcLakhs) {}
 
     public record CollegeOverviewDto(String collegeName, List<StudentPlacementDto> students, List<CompanySummary> companies) {}
+
+    public record DashboardDto(Long id, String name, String email, User.Role role, String collegeName) {}
 }
