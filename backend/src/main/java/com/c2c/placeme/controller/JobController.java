@@ -1,6 +1,7 @@
 package com.c2c.placeme.controller;
 
 import com.c2c.placeme.dto.Dtos.JobRequest;
+import com.c2c.placeme.dto.Dtos.JobStatusRequest;
 import com.c2c.placeme.model.Job;
 import com.c2c.placeme.service.JobService;
 import jakarta.validation.Valid;
@@ -24,4 +25,10 @@ public class JobController {
     @PostMapping
     @PreAuthorize("hasAnyRole('RECRUITER','ADMIN')")
     public Job create(@Valid @RequestBody JobRequest r) { return jobs.create(r); }
+
+    @PatchMapping("/{id}/status")
+    @PreAuthorize("hasAnyRole('RECRUITER','ADMIN')")
+    public Job updateStatus(@PathVariable Long id, @RequestBody JobStatusRequest r) {
+        return jobs.updateStatus(id, r.status());
+    }
 }

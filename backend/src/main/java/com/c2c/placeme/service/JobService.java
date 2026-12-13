@@ -24,7 +24,18 @@ public class JobService {
                 .title(r.title()).company(r.company())
                 .description(r.description()).skills(r.skills())
                 .minCgpa(r.minCgpa()).ctcLakhs(r.ctcLakhs())
+                .deadline(r.deadline())
+                .status(Job.Status.OPEN)
                 .build();
+        return jobs.save(j);
+    }
+
+    public Job updateStatus(Long id, Job.Status status) {
+        if (status == null) {
+            throw new IllegalArgumentException("Status is required");
+        }
+        Job j = get(id);
+        j.setStatus(status);
         return jobs.save(j);
     }
 }

@@ -32,6 +32,12 @@ public class ApplicationService {
             throw new IllegalArgumentException("Already applied");
         Job job = jobs.findById(jobId)
                 .orElseThrow(() -> new IllegalArgumentException("Job not found"));
+        if (job.getStatus() == Job.Status.CLOSED) {
+            throw new IllegalArgumentException("This job is closed");
+        }
+        if (job.isDeadlinePassed()) {
+            throw new IllegalArgumentException("Application deadline has passed");
+        }
         if(!eligibilityChecker.canApply(student, job)) {
             throw new IllegalArgumentException("Eligibility checker not allowed");
         }
