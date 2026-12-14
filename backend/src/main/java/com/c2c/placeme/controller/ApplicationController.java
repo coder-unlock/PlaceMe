@@ -9,6 +9,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @RestController
 @RequestMapping("/api/applications")
@@ -17,10 +19,21 @@ public class ApplicationController {
     private final ApplicationService apps;
     public ApplicationController(ApplicationService apps) { this.apps = apps; }
 
+    private final Map<String, ApplicationDto> idempotencyCache = new ConcurrentHashMap<>();
+
     @PostMapping
     @PreAuthorize("hasRole('STUDENT')")
-    public ApplicationDto apply(@AuthenticationPrincipal User me, @RequestBody ApplyRequest r) {
-        return ApplicationDto.from(apps.apply(me, r.jobId()));
+    public ApplicationDto apply(@AuthenticationPrincipal User me,
+                                @RequestBody ApplyRequest r,
+                                @RequestHeader(value = "Idempotency-key", required = false) String idempotencyKey) {
+        if (idempotencyKey != null && idempotencyCache.containsKey(idempotencyKey))
+            return idempotencyCache.get(idempotencyKey);
+        ApplicationDto app = ApplicationDto.from(apps.apply(me, r.jobId()));
+        if (idempotencyKey != null) {
+            idempotencyCache.put(idempotencyKey, app);
+        }
+
+        return app;
     }
 
     @GetMapping("/mine")

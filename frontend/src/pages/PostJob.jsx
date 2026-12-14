@@ -13,8 +13,27 @@ export default function PostJob() {
 
   const change = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
+  const validate = () => {
+    if (!form.title.trim() || !form.company.trim()) {
+      setErr('Title and company are required');
+      return false;
+    }
+
+    if (form.minCgpa && (Number(form.minCgpa) < 0 || Number(form.minCgpa) > 10)) {
+      setErr('Min CGPA must be between 0 and 10');
+      return false;
+    }
+
+    return null;
+  };
+
   const submit = async (e) => {
     e.preventDefault();
+    const validationError = validate();
+    if (validationError) {
+      setErr(validationError);
+      return;
+    }
     setErr(null); setBusy(true);
     try {
       await jobs.create({
