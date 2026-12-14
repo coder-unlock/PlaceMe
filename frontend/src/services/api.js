@@ -12,7 +12,16 @@ export default api;
 
 export const auth = {
   login: (body) => api.post('/auth/login', body).then(r => r.data),
+  collegeLogin: (body) => api.post('/auth/college/login', body).then(r => r.data),
   signup: (body) => api.post('/auth/signup', body).then(r => r.data),
+};
+
+export const college = {
+  overview: () => api.get('/college/overview').then(r => r.data),
+};
+
+export const dashboard = {
+  me: () => api.get('/dashboard').then(r => r.data),
 };
 
 export const jobs = {

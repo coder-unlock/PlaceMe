@@ -20,6 +20,7 @@ export default function NavBar() {
       </Link>
       <div>
         <Link to="/jobs">Jobs</Link>
+        {name && <Link to="/dashboard">Dashboard</Link>}
         {isStudent && <Link to="/applications">My Applications</Link>}
         {isRecruiter && <Link to="/post-job">Post a Job</Link>}
         {name ? (
@@ -29,6 +30,7 @@ export default function NavBar() {
         ) : (
           <>
             <Link to="/login">Login</Link>
+            <Link to="/college-login">College Login</Link>
             <Link to="/signup">Sign up</Link>
           </>
         )}
