@@ -19,6 +19,7 @@ export const jobs = {
   list: () => api.get('/jobs').then(r => r.data),
   get: (id) => api.get(`/jobs/${id}`).then(r => r.data),
   create: (body) => api.post('/jobs', body).then(r => r.data),
+  updateStatus: (id, status) => api.patch(`/jobs/${id}/status`, { status }).then(r => r.data),
 };
 
 export const applications = {

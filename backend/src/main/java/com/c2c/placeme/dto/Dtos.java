@@ -26,7 +26,10 @@ public class Dtos {
             String description,
             String skills,
             Double minCgpa,
-            Integer ctcLakhs) {}
+            Integer ctcLakhs,
+            Instant deadline) {}
+
+    public record JobStatusRequest(Job.Status status) {}
 
     public record ApplyRequest(Long jobId) {}
 

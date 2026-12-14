@@ -5,7 +5,7 @@ import { jobs } from '../services/api';
 export default function PostJob() {
   const [form, setForm] = useState({
     title: '', company: '', description: '',
-    skills: '', minCgpa: '', ctcLakhs: ''
+    skills: '', minCgpa: '', ctcLakhs: '', deadline: ''
   });
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -40,6 +40,7 @@ export default function PostJob() {
         ...form,
         minCgpa: form.minCgpa ? Number(form.minCgpa) : null,
         ctcLakhs: form.ctcLakhs ? Number(form.ctcLakhs) : null,
+        deadline: form.deadline ? new Date(form.deadline).toISOString() : null,
       });
       nav('/jobs');
     } catch (e) {
@@ -58,6 +59,8 @@ export default function PostJob() {
       <input value={form.skills} onChange={change('skills')} placeholder="Skills (comma separated)" />
       <input value={form.minCgpa} onChange={change('minCgpa')} type="number" step="0.1" placeholder="Min CGPA" />
       <input value={form.ctcLakhs} onChange={change('ctcLakhs')} type="number" placeholder="CTC (lakhs)" />
+      <label className="muted" style={{ fontSize: '0.9rem' }}>Application deadline (optional)</label>
+      <input value={form.deadline} onChange={change('deadline')} type="datetime-local" />
       {err && <p style={{ color: 'crimson' }}>{err}</p>}
       <button type="submit" disabled={busy}>{busy ? 'Posting…' : 'Post job'}</button>
     </form>

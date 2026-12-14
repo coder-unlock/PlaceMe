@@ -24,6 +24,23 @@ public class Job {
     private Double minCgpa;
     private Integer ctcLakhs;
 
+    private Instant deadline;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private Status status = Status.OPEN;
+
     @Builder.Default
     private Instant postedAt = Instant.now();
+
+    public enum Status { OPEN, CLOSED }
+
+    public boolean isDeadlinePassed() {
+        return deadline != null && deadline.isBefore(Instant.now());
+    }
+
+    public boolean isAcceptingApplications() {
+        return status == Status.OPEN && !isDeadlinePassed();
+    }
 }
