@@ -1,5 +1,7 @@
 package com.c2c.placeme.controller;
 
+import com.c2c.placeme.dto.Dtos.JobAskRequest;
+import com.c2c.placeme.dto.Dtos.JobAskResponse;
 import com.c2c.placeme.dto.Dtos.JobRequest;
 import com.c2c.placeme.model.Job;
 import com.c2c.placeme.service.JobService;
@@ -24,4 +26,9 @@ public class JobController {
     @PostMapping
     @PreAuthorize("hasAnyRole('RECRUITER','ADMIN')")
     public Job create(@Valid @RequestBody JobRequest r) { return jobs.create(r); }
+
+    @PostMapping("/{id}/ask")
+    public JobAskResponse ask(@PathVariable Long id, @Valid @RequestBody JobAskRequest r) {
+        return jobs.ask(id, r.question());
+    }
 }

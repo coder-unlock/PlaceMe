@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 import java.time.Instant;
+import java.util.List;
 
 public class Dtos {
 
@@ -59,4 +60,14 @@ public class Dtos {
     }
 
     public record StudentProfileDto(Long id, String fullName, String email, long appCount) {}
+
+    public record JobAskRequest(@NotBlank(message = "Question cannot be empty") String question) {}
+
+    public record JobSourceDto(String chunkId, String content) {}
+
+    public record JobAskResponse(
+            Long jobId,
+            String question,
+            String answer,
+            List<JobSourceDto> sources) {}
 }
