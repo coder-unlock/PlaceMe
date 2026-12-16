@@ -14,15 +14,32 @@ services:
       timeout: 5s
       retries: 20
 
+  rag-service:
+    build: ./rag-service
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY in the root .env file}
+      CHROMA_PERSIST_DIR: /app/chroma_data
+      GEMINI_GENERATION_MODEL: ${GEMINI_GENERATION_MODEL:-gemini-3.5-flash-lite}
+    volumes:
+      - chroma_data:/app/chroma_data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   backend:
     build: ./backend
     environment:
       DB_URL: jdbc:mysql://mysql:3306/placeme?useSSL=false&allowPublicKeyRetrieval=true
       DB_USER: placeme
       DB_PASS: placeme
+      RAG_SERVICE_URL: http://rag-service:8000
     ports: ["8080:8080"]
     depends_on:
       mysql:
+        condition: service_healthy
+      rag-service:
         condition: service_healthy
 
   frontend:
@@ -32,3 +49,4 @@ services:
 
 volumes:
   mysql_data:
+  chroma_data:
